@@ -435,7 +435,7 @@
   // ---------------------------------------------------------------- render
   function speakerFor(source) {
     if (source === "pickle") {
-      return { name: "피클AI", className: "pickle", avatar: "🥒" };
+      return { name: "피클AI", className: "pickle", avatar: "🥒", avatarImg: "./assets/pickle-avatar.webp" };
     }
     return { name: "메타 뮤즈", className: "muse", avatar: "🎼", avatarImg: "./assets/mongsil-avatar.webp" };
   }
