@@ -437,7 +437,7 @@
     if (source === "pickle") {
       return { name: "피클AI", className: "pickle", avatar: "🥒" };
     }
-    return { name: "메타 뮤즈", className: "muse", avatar: "🎼" };
+    return { name: "메타 뮤즈", className: "muse", avatar: "🎼", avatarImg: "./assets/mongsil-avatar.webp" };
   }
 
   function stripMeetingHeader(text, topic) {
@@ -470,7 +470,17 @@
   function agentMessage(text, source, tagText, note) {
     var info = speakerFor(source);
     var row = h("div", "msg");
-    row.appendChild(h("div", "avatar", info.avatar));
+    var av = h("div", "avatar");
+    if (info.avatarImg) {
+      var img = document.createElement("img");
+      img.className = "avatar-img";
+      img.src = info.avatarImg;
+      img.alt = info.name;
+      av.appendChild(img);
+    } else {
+      av.textContent = info.avatar;
+    }
+    row.appendChild(av);
     var wrap = h("div", "bubble-wrap");
     var speaker = h("div", "speaker");
     speaker.appendChild(h("span", null, info.name));
